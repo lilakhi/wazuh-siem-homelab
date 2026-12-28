@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.keystore
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+alerts.json
+secrets/
+certs/
+raw-evidence/
+filebeat.yml
+docker-compose.yml
