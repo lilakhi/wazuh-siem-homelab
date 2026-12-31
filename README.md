@@ -1,3 +1,7 @@
+from SIEM to AI Security: The Journey
+
+This project was designed and implemented as a hands-on learning exercise. I used AI assistance for technical guidance, troubleshooting, code generation, and documentation. Configurations were implemented in my homelab and personally validated where indicated. AI-generated scripts are identified separately from independently authored work.
+
 # Cedar Valley Behavioral Health
 
 ## About this project
