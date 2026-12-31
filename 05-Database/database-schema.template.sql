@@ -1,0 +1,19 @@
+-- PLAN ONLY. No tables have been created. This file does not run SQL.
+-- Choose a database engine and version before writing the CREATE statements.
+--
+-- Possible tables (all records will be fictional):
+-- Patients(patient_id PK, synthetic_label, created_at)
+-- Staff(staff_id PK, synthetic_label, role_code)
+-- Appointments(appointment_id PK, patient_id FK, staff_id FK, scheduled_at, status)
+-- Encounters(encounter_id PK, appointment_id FK, clinical_staff_id FK, recorded_at)
+-- ClinicalNotes(note_id PK, encounter_id FK, fictional_note, created_at)
+--
+-- PK = primary key: identifies one row.
+-- FK = foreign key: refers to a record in another table.
+--
+-- TODO: Decide required/optional fields, relationships and access rules.
+-- TODO: Plan schema changes, activity logs, encrypted connections and deletion rules.
+-- TODO: Write actual CREATE statements and test that the tables work together.
+-- TODO: Add clearly labeled fictional test records.
+--
+-- Never store real patient information or put passwords in this file.

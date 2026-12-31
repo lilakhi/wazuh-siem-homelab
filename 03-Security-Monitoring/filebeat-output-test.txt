@@ -1,0 +1,14 @@
+elasticsearch: https://wazuh.indexer:9200...
+  parse url... OK
+  connection...
+    parse host... OK
+    dns lookup... OK
+    addresses: [INDEXER_CONTAINER_IP]
+    dial up... OK
+  TLS...
+    security: server's certificate chain verification is enabled
+    handshake... OK
+    TLS version: TLSv1.2
+    dial up... OK
+  talk to server... OK
+  version: 7.10.2

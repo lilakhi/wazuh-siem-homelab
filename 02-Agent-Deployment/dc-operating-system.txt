@@ -1,0 +1,3 @@
+Caption                                Version    BuildNumber
+-------                                -------    -----------
+Microsoft Windows Server 2019 Standard 10.0.17763 17763

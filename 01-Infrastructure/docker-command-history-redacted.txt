@@ -1,0 +1,280 @@
+history | grep -Ei 'wazuh|docker|filebeat'
+   38  sudo docker system prune -f
+   53  sudo aptget wazuh
+   55  sudo apt-get wazuh
+   56  sudo apt-get https://www.github.com/wazuh/wazuh
+   57  curl -fsSO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.1.sh
+   58  curl -fsSO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.1.0.sh
+   61  echo "vm.max_map_count=262144" | sudo tee /etc/sysctl.d/99-wazuh.conf
+   66  sudo apt update && sudo apt install -y git curl docker.io docker-compose-v2
+   69  sudo apt update && sudo apt install -y git curl docker.io docker-compose-v2
+   70  sudo systemctl enable --now docker
+   71  git clone https://github.com/wazuh/wazuh-docker.git -b v4.14.11
+   72  cd wazuh-docker/single-node
+   73  sed -i 's/OPENSEARCH_JAVA_OPTS=.*/OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g/' docker-compose.yml
+   74  grep "OPENSEARCH_JAVA_OPTS" docker-compose.yml
+   75  sudo docker compose -f generate-indexer-certs.yml run --rm generator
+   76  sudo docker compose up -d
+   77  sed -i 's/"OPENSEARCH_JAVA_OPTS=.*"/"OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g"/' docker-compose.yml
+   78  sed -n '50,56p' docker-compose.yml
+   79  sed -i 's/"OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g$/"OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g"/' docker-compose.yml
+   80  sed -n '50,56p' docker-compose.yml
+   81  sudo docker compose up -d
+   82  sudo docker compose ps
+   83  docker stats --no-stream
+   84  sudo docker stats --no-stream
+   85  sudo usermod -aG docker $USER
+   86  newgrp docker
+   92  sudo mkdir -p /mnt/docker-data
+   93  sudo mount /dev/sdb /mnt/docker-data
+   95  echo "UUID=$UUID /mnt/docker-data ext4 defaults 0 2" | sudo tee -a /etc/fstab
+   96  cd ~/wazuh-docker/single-node/
+   97  sudo docker compose down
+   98  sudo systemctl stop docker docker.socket
+   99  sudo rsync -aP /var/lib/docker/ /mnt/docker-data/
+  100  sudo mkdir -p /etc/docker
+  101  echo '{ "data-root": "/mnt/docker-data" }' | sudo tee /etc/docker/daemon.json
+  102  sudo systemctl start docker
+  103  sudo docker info | grep "Docker Root Dir"
+  104  sudo docker compose up -d
+  105  sudo docker compose ps
+  106  df -h /dev/sda3 /mnt/docker-data
+  107  df -h /dev/sda3 /mnt/docker-data && sudo du -sh /var/lib/docker /mnt/docker-data
+  108  df -h /dev/sda3 /mnt/docker-data && sudo du -sh /var/lib/docker /mnt/docker-data
+  109  sudo docker exec -it single-node-wazuh.indexer-1 bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh
+  110  docker exec -it single-node-wazuh.indexer-1 env JAVA_HOME=/usr/share/wazuh-indexer/jdk bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh
+  111  nano wazuh-docker/single-node/config/wazuh_indexer/internal_users.yml
+  112  sudo docker exec -it single-node-wazuh.indexer-1 bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh
+  113  docker exec -it single-node-wazuh.indexer-1 env JAVA_HOME=/usr/share/wazuh-indexer/jdk bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh
+  114  nano wazuh-docker/single-node/config/wazuh_indexer/internal_users.yml
+  115  docker exec -it single_node-wazuh.indexer-1 bash -c "JAVA_HOME=/usr/share/wazuh-indexer/jdk /usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh -f /usr/share/wazuh-indexer/opensearch-security/internal_users.yml -icl -nhnv -cacert /usr/share/wazuh-indexer/certs/root-ca.pem -cert /usr/share/wazuh-indexer/certs/admin.pem -key /usr/share/wazuh-indexer/certs/admin-key.pem -h localhost"
+  116  docker exec -it single-node-wazuh.indexer-1 bash -c "JAVA_HOME=/usr/share/wazuh-indexer/jdk /usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh -f /usr/share/wazuh-indexer/opensearch-security/internal_users.yml -icl -nhnv -cacert /usr/share/wazuh-indexer/certs/root-ca.pem -cert /usr/share/wazuh-indexer/certs/admin.pem -key /usr/share/wazuh-indexer/certs/admin-key.pem -h localhost"
+  117  docker exec -it single-node-wazuh.indexer-1 bash -c "JAVA_HOME=/usr/share/wazuh-indexer/jdk /usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh -f /usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml -icl -nhnv -cacert /usr/share/wazuh-indexer/config/certs/root-ca.pem -cert /usr/share/wazuh-indexer/config/certs/admin.pem -key /usr/share/wazuh-indexer/config/certs/admin-key.pem -h localhost"
+  118  docker exec -it single-node-wazuh.indexer-1 env JAVA_HOME=/usr/share/wazuh-indexer/jdk bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh
+  119  nano wazuh-docker/single-node/config/wazuh_indexer/internal_users.yml
+  120  docker exec -it single-node-wazuh.indexer-1 bash -c "JAVA_HOME=/usr/share/wazuh-indexer/jdk /usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh -f /usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml -icl -nhnv -cacert /usr/share/wazuh-indexer/config/certs/root-ca.pem -cert /usr/share/wazuh-indexer/config/certs/admin.pem -key /usr/share/wazuh-indexer/config/certs/admin-key.pem -h localhost"
+  122  cd wazuh-docker/
+  134  sudo systemctl status wazuh-manager
+  135  sudo docker compose up
+  136  sudo systemctl start docker
+  137  sudo docker info | grep "Docker Root Dir"
+  138  sudo docker compose up -d
+  140  cd wazuh-docker/
+  143  sudo docker compose up -d
+  146  sudo docker compose up -d
+  147  sudo systemctl status wazuh-manager
+  150  cd ~/wazuh-docker/
+  160  sudo grep -F 'WAZUH_SANITY_CHECK_001' /var/ossec/logs/alerts/alerts.json
+  162  cd wazuh-docker/
+  170  cd wazuh-agent/
+  173  docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
+  174  docker compose logs --tail=100 wazuh.manager
+  175  cd ~/wazuh-docker/
+  178  docker compose ps -a
+  179  docker compose logs --tail=100 wazuh.manager
+  183  docker compose exec wazuh.manager date -u
+  184  docker compose exec wazuh.manager filebeat test output
+  185  docker compose images
+  186  docker compose exec wazuh.manager sh -c '
+  192  https://wazuh.indecer:9200/
+  193  https://wazuh.indexer:9200/
+  195  cd ~/wazuh-docker/single-node
+  196  docker compose exec wazuh.manager sh -c '
+  202    https://wazuh.indexer:9200/
+  204  docker compose exec wazuh.manager   /var/ossec/bin/agent_control -l
+  205  docker compose exec wazuh.manager sh -c '
+  211    https://wazuh.indexer:9200/
+  213  docker compose exec wazuh.manager   curl --silent --show-error   --cacert /etc/ssl/root-ca.pem   --user admin   --output /dev/null   --write-out 'HTTP status: %{http_code}\n'   https://wazuh.indexer:9200/
+  214  cd ~/wazuh-docker/single-node
+  215  cp -p docker-compose.yml docker-compose.yml.bak
+  216  nano docker-compose.yml
+  217  docker compose up -d --no-deps --force-recreate   wazuh.manager wazuh.dashboard
+  218  docker compose exec wazuh.manager filebeat test output
+  219  docker compose exec wazuh.manager sh -c '
+  225    https://wazuh.indexer:9200/
+  227  bash cd ~/wazuh-docker/single-node nano docker-compose.yml
+  228  nano docker-compose.yml
+  229  bash cd ~/wazuh-docker/single-node nano docker-compose.yml
+  230  nano docker-compose.yml
+  231  docker compose exec wazuh.manager filebeat test output
+  232  docker compose up -d --no-deps --force-recreate   wazuh.manager wazuh.dashboard
+  233  docker compose exec wazuh.manager filebeat test output
+  234  docker compose exec wazuh.manager sh -c '
+  240    https://wazuh.indexer:9200/
+  242  docker compose exec wazuh.manager filebeat keystore list
+  243  cd ~/wazuh-docker/single-node
+  244  docker compose exec wazuh.manager filebeat keystore list
+  245  docker compose exec wazuh.manager sh -c '
+  247  find /etc/filebeat /usr/share/filebeat /var/lib/filebeat \
+  249  echo "=== Filebeat processes ==="
+  252  docker compose exec wazuh.manager   /usr/share/filebeat/bin/filebeat test output   -c /etc/filebeat/filebeat.yml   --path.home /usr/share/filebeat   --path.config /etc/filebeat   --path.data /var/lib/filebeat   --path.logs /var/log/filebeat   -E 'output.elasticsearch.username=${INDEXER_USERNAME}'   -E 'output.elasticsearch.password=${INDEXER_PASSWORD}'
+  253  docker compose exec wazuh.manager   cp -p /etc/filebeat/filebeat.yml /etc/filebeat/filebeat.yml.bak
+  255  docker cp single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml ./filebeat.yml.local
+  256  chmod 600 ./filebeat.yml.local
+  257  nano ./filebeat.yml.local
+  258  docker cp ./filebeat.yml.local   single-node-wazuh.manager-1:/etc/filebeat/file
+  259  docker compose exec wazuh.manager   chown root:root /etc/filebeat/filebeat.y
+  260  docker compose exec wazuh.manager   chown root:root /etc/filebeat/filebeat.yml
+  261  docker compose exec wazuh.manager filebeat test output
+  262  docker compose restart wazuh.manager
+  263  docker compose logs --since=2m --tail=60 wazuh.manager
+  264  docker compose stop -t 60
+  266  cd wazuh-docker/
+  275  cat docker-compose.yml
+  277  cat filebeat.yml.local
+  280  cd wazuh_indexer
+  285  docker compose -ps
+  286  docker compose exec wazuh.manager wazuh-cli status
+  287  docker compose up -d
+  288  docker compose -pd
+  289  docker compose -ps
+  290  docker compose ps
+  299  dpkg -l | grep wazuh
+  301  wazuh
+  305  cd wazuh-docker/
+  310  docker compose ps
+  311  docker compose exec wazuh.manager ls -lah /var/ossec/logs
+  312  docker compose exec wazuh.manager ls -lah /var/ossec/logs/alerts
+  313  docker compose exec wazuh.manager tail -n 40 /var/ossec/logs/alerts/alerts.log
+  314  docker compose exec wazuh.manager /var/ossec/bin/agent_control -1
+  315  docker compose exec wazuh.manager /var/ossec/bin/agent_control -l
+  316  cd wazuh-docker/single-node/
+  317  docker compose exec wazuh.manager tail -n 3 /var/ossec/logs/alerts/alerts.json
+  318  docker compose exec wazuh.manager filebeat test output
+  320  cat docker-compose.yml
+  321  nano docker-compose.yml
+  322  docker compose exec wazuh.manager filebeat test output
+  323  docker compose up -d wazuh.manager wazuh.dashboard
+  324  docker compose exec wazuh.manager filebeat test output
+  325  docker compose -f docker-compose.yml up -d wazuh.manager wazuh.dashboard
+  326  docker compose exec wazuh.manager filebeat test output
+  327  docker compose exec wazuh.manager grep -nE 'username:|password:' /etc/filebeat/filebeat.yml
+  328  docker compose exec wazuh.manager grep -nE 'INDEXER_HOST' /etc/filebeat/filebeat.yml
+  329  docker compose exec wazuh.manager cat /etc/filebeat/filebeat.yml
+  330  docker compose exec wazuh.manager  /etc/filebeat/filebeat.yml
+  331  docker ps
+  332  docker exec single-node-wazuh.manager-1 filebeat test output
+  333  docker exec single-node-wazuh.manager-1 filebeat keystore list
+  334  cat docker-compose.yml
+  335  cat filebeat.yml
+  336  docker exec single-node-wazuh.manager-1 cat filebeat.yml
+  337  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  338  docker cp single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml ./filebeat-debug.yml
+  339  nano filebeat-debug.yml
+  340  cat filebeat
+  341  cat filebeat-debug.yml
+  342  docker cp ./filebeat-debug.yml single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml
+  343  docker exec single-node-wazuh.manager-1 firebeat test output
+  344  docker exec single-node-wazuh.manager-1 filebeat test output
+  346  docker exec -u root single-node-wazuh.manager-1 chown root:root /etc/filebeat/filebeat.yml
+  347  docker exec -u root single-node-wazuh.manager-1 chmod go-w /etc/filebeat/filebeat.yml
+  348  docker exec single-node-wazuh.manager-1 filebeat test output
+  350  docker exec single-node-wazuh.manager-1 tail -n 30 /var/log/filebeat/filebeat
+  351  docker top single-node-wazuh.manager-1
+  352  docker logs --tail 100 single-node-wazuh.manager-1
+  353  docker exec -u root single-node-wazuh.manager-1 s6-svc -r /var/run/s6/services/filebeat
+  354  docker logs --since 1m --tail 50 single-node-wazuh.manager-1
+  355  docker exec -u root single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml
+  356  docker cp single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml ./filebeat-current.yml
+  357  cmp -s filebeat-debug.yml filebeat-current.yml && echo "MATCH" || echo "DIFFERENT"
+  358  docker exec single-node-wazuh.manager-1 sh -c 'grep -nE "filebeat.yml|INDEXER_PASSWORD" /etc/cont-init.d/*'
+  359  docker cp ./filebeat-debug.yml single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml
+  360  docker exec -u root single-node-wazuh.manager-1 chown root:root /etc/filebeat/filebeat.yml
+  361  docker exec -u root single-node-wazuh.manager-1 chmod go-w /etc/filebeat/filebeat.yml
+  362  docker exec -u root single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml
+  363  docker exec single-node-wazuh.manager-1 cat /var/run/s6/services/filebeat/run
+  364  docker exec -u root single-node-wazuh.manager-1 chmod go-w /etc/filebeat/filebeat.yml
+  365  docker exec single-node-wazuh.manager-1 cat /var/run/s6/services/filebeat/run
+  366  docker exec -u root single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml
+  367  docker logs --since 2m --tail 50 single-node-wazuh.manager-1
+  368  docker exec -u root single-node-wazuh.manager-1 s6-svc -r /var/run/s6/services/filebeat
+  369  docker logs --since 30s single-node-wazuh.manager-1
+  370  docker exec single-node-wazuh.manager-1 s6-svstat /var/run/s6/services/filebeat
+  371  docker logs --since 2m --tail 80 single-node-wazuh.manager-1
+  372  cd wazuh-docker/
+  374  docker compose ps
+  375  docker exec filebeat test output
+  376* docker exec
+  377  docker exec single-node-wazuh.manager-1 filebeat test output -e
+  378  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  379  docker exec -it single-node-wazuh.manager-1 curl --cacert /etc/ssl/root-ca.pem --user admin https://wazuh.indexer:9200/
+  380  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e
+  381  docker exec single-node-wazuh.manager-1 filebeat export config -c /etc/filebeat/filebeat.yml
+  382  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e -E 'output.elasticsearch.password=[REDACTED_CREDENTIAL]'
+  383  curl https://<WAZUH_INDEXER_IP>:9200/_cat/indices/wazuh* -u <WAZUH_INDEXER_USERNAME>:<WAZUH_INDEXER_PASSWORD> -k
+  384* curl https://wazuh.indexer:9200/_cat/indices/wazuh* - -k
+  385  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e
+  386  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e -E 'output.elasticsearch.password=[REDACTED_CREDENTIAL]'
+  387  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  388  docker exec single-node-wazuh.manager-1 filebeat export config -c /etc/filebeat/filebeat.yml
+  389  docker exec -it single-node-wazuh.manager-1 filebeat keystore add ES_PASS -force
+  390  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e -E 'output.elasticsearch.password=[REDACTED_CREDENTIAL]'
+  391  docker exec single-node-wazuh.manager-1 filebeat test output -c /etc/filebeat/filebeat.yml -e -E 'output.elasticsearch.password=${ES_PASS}'
+  393  cat filebeat-debug.yml
+  394  cp filebeat-debug.yml ~
+  397  nano filebeat-debug.yml
+  399  rm filebeat-debug.yml
+  401  cat filebeat.yml
+  402  wazuh-docker/single-node/
+  403  cd wazuh-docker/single-node/
+  405  docker cp ~/filebeat.yml single-node-wazuh.manager-1:/etc/filebeat/filebeat.yml
+  406  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  407  docker exec single-node-wazuh.manager-1 filebeat -e /etc/filebeat/filebeat.yml
+  408  docker exec single-node-wazuh.manager-1 filebeat export /etc/filebeat/filebeat.yml -e
+  409  docker exec single-node-wazuh.manager-1 filebeat export -e /etc/filebeat/filebeat.yml
+  410  docker exec single-node-wazuh.manager-1 filebeat config -e /etc/filebeat/filebeat.yml
+  411  docker exec single-node-wazuh.manager-1 filebeat test -e /etc/filebeat/filebeat.yml
+  412  docker exec single-node-wazuh.manager-1 filebeat test /etc/filebeat/filebeat.yml -e
+  413  docker exec single-node-wazuh.manager-1 filebeat test output /etc/filebeat/filebeat.yml -e
+  414  docker exec single-node-wazuh.manager-1 chmod root:root /etc/filebeat/filebeat.yml
+  415  docker exec single-node-wazuh.manager-1 chmod /etc/filebeat/filebeat.yml root:root
+  416* docker exec single-node-wazuh.manager-1 chown --help /etc/filebeat/filebeat.yml
+  417  docker exec single-node-wazuh.manager-1 chown root:root /etc/filebeat/filebeat.yml
+  418  docker exec single-node-wazuh.manager-1 chmod 600 /etc/filebeat/filebeat.yml
+  419  docker exec single-node-wazuh.manager-1 ls -l /etc/filebeat/
+  420  docker exec single-node-wazuh.manager-1 filebeat test output /etc/filebeat/filebeat.yml -e
+  422  docker exec single-node-wazuh.manager-1 tail -50 /var/ossec/agents/agents.json
+  425  docker exed single-node-wazuh.manager-1 whoami
+  426  docker exec single-node-wazuh.manager-1 whoami
+  427  docker exec single-node-wazuh.manager-1 pwd
+  428  docker exec single-node-wazuh.manager-1 ls -l
+  429  docker exec single-node-wazuh.manager-1 ls /var
+  430  docker exec single-node-wazuh.manager-1 ls /var/ossec
+  431  docker exec single-node-wazuh.manager-1 ls /var/ossec/logs
+  432  docker exec single-node-wazuh.manager-1 ls /var/ossec/logs/alerts
+  433  docker exec single-node-wazuh.manager-1 tail -50 /var/ossec/logs/alerts/alerts.json
+  434  docker exec single-node-wazuh.manager-1 tail -20 /var/ossec/logs/alerts/alerts.json
+  435  docker exec single-node-wazuh.manager-1 tail -2 /var/ossec/logs/alerts/alerts.json
+  436  docker exec single-node-wazuh.manager-1 ps aux | grep filebeat
+  437  docker exec single-node-wazuh.manager-1 tail -n 10 /var/ossec/logs/alerts/alerts.json | grep -i "fakeuser"
+  438  docker exec single-node-wazuh.manager-1 grep "fakeGuy"
+  439  docker exec single-node-wazuh.manager-1 grep "fakeGuy" /var/ossec/alerts/alerts.json
+  440  docker exec single-node-wazuh.manager-1 grep "fakeGuy" /var/ossec/logs/alerts/alerts.json
+  441  docker exec single-node-wazuh.manager-1 tail -n 10 /var/ossec/logs/alerts/alerts.json | grep -i "fakeGuy"
+  442  docker exec single-node-wazuh.manager-1 grep -i "fake" /var/ossec/logs/alerts/alerts.json | tail -n 5
+  443  docker exec single-node-wazuh.manager-1 /var/ossec/bin/agent_control -l
+  444  docker exec single-node-wazuh.manager-1 grep -i "fakeuser" /var/ossec/logs/alerts/alerts.json | tail -n 5
+  445  docker exec single-node-wazuh.manager-1 ps aux | grep filebeat
+  446  docker exec single-node-wazuh.manager-1 service filebeat restart
+  447  docker restart single-node-wazuh.manager-1
+  448  docker exec single-node-wazuh.manager-1 ps aux | grep filebeat
+  449  docker exec single-node-wazuh.manager-1 tail -n 20 /var/log/filebeat/filebeat
+  450  docker logs single-node-wazuh.manager-1 2>&1 | grep -iE "filebeat|error|fatal|exiting" | tail -n 30
+  451  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  452  docker exec single-node-wazuh.manager-1 filebeat export /var/filebeat/filebeat.yml -e
+  453  docker exec single-node-wazuh.manager-1 filebeat export /var/filebeat/filebeat.yml
+  454  docker exec single-node-wazuh.manager-1 filebeat export config /var/filebeat/filebeat.yml -e
+  455  docker cp single-node-wazuh.manager-1 /etc/filebeat/filebeat.keystore ./single-node/
+  456  docker cp single-node-wazuh.manager-1:/var/lib/filebeat/filebeat.keystore ./single-node/
+  459  cat filebeat-debug.yml
+  460  nano filebeat-debug.yml
+  462  cat filebeat.yml
+  463  nano docker-compose.yml
+  464  sudo chown root:root ./filebeat.yml ./filebeat.keystore
+  465  sudo chmod 600 ./filebeat.yml ./filebeat.keystore
+  467  docker compose up -d --force-recreate wazuh.manager
+  468  docker compose ps
+  469  docker exec single-node-wazuh.manager-1 cat /etc/filebeat/filebeat.yml
+  470  docker exec single-node-wazuh.manager-1 filebeat export config /var/filebeat/filebeat.yml -e
+  471  docker exec single-node-wazuh.manager-1 ps aux | grep filebeat
+  472  history | grep -Ei 'wazuh|docker|filebeat'

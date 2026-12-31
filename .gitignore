@@ -1,0 +1,32 @@
+# Local/private evidence and secrets
+private/
+raw/
+raw-evidence/
+secrets/
+.env
+.env.*
+!.env.example
+*.keystore
+client.keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+*.bak
+*.local
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.mdf
+*.ldf
+*.log
+*.pcap
+*.pcapng
+# Workstation/editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

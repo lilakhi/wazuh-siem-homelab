@@ -1,0 +1,9 @@
+Stage	Troubleshooting activity
+1	Verified containers and inspected service logs
+2	Tested Filebeat's connection to the indexer
+3	Compared direct indexer authentication with Filebeat authentication
+4	Investigated environment variables and password parsing
+5	Inspected configuration files, ownership and permissions
+6	Examined running processes and container initialization scripts
+7	Investigated the Filebeat keystore and credential references
+8	Recreated containers and conducted additional validation

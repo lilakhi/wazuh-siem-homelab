@@ -1,0 +1,1 @@
+I used gpresult on WS01 to verify that the workstation was receiving Group Policy from DC01. Both the Default Domain Policy and workstation auditing policy were successfully applied. This established a baseline before restructuring Active Directory for the simulated healthcare environment.

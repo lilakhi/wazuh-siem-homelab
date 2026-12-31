@@ -1,0 +1,4 @@
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O         PIDS
+[CONTAINER_ID]   single-node-wazuh.manager-1     7.62%     475.4MiB / 5.74GiB   8.09%     1.6MB / 6.49MB    76.5MB / 39.7MB   228
+[CONTAINER_ID]   single-node-wazuh.dashboard-1   0.24%     213.2MiB / 5.74GiB   3.63%     17.8MB / 9.68MB   331MB / 164MB     12
+[CONTAINER_ID]   single-node-wazuh.indexer-1     1.13%     1.783GiB / 5.74GiB   31.05%    45.6MB / 30.1MB   2.94GB / 3.43GB   80

@@ -1,0 +1,6 @@
+ComputerName     : [SEC01-IP]
+RemoteAddress    : [SEC01-IP]
+RemotePort       : 1514
+InterfaceAlias   : Ethernet0
+SourceAddress    : [WS01-IP]
+TcpTestSucceeded : True

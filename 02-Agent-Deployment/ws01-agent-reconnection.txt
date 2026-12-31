@@ -1,0 +1,9 @@
+2026/12/28 20:53:00 wazuh-agent: INFO: Starting new log after rotation.
+2026/12/28 20:54:42 wazuh-agent: INFO: (6009): File integrity monitoring scan ended.
+2026/12/28 20:55:09 sca: INFO: Evaluation finished for policy 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win10_enterprise.yml'
+2026/12/28 20:55:09 sca: INFO: Security Configuration Assessment scan finished. Duration: 139 seconds.
+2026/12/28 20:55:09 sca: WARNING: Interval overtaken.
+2026/12/28 20:55:09 sca: INFO: Starting Security Configuration Assessment scan.
+2026/12/28 20:55:09 sca: INFO: Starting evaluation of policy: 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win10_enterprise.yml'
+2026/12/28 20:55:57 sca: INFO: Evaluation finished for policy 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win10_enterprise.yml'
+2026/12/28 20:55:57 sca: INFO: Security Configuration Assessment scan finished. Duration: 48 seconds.
